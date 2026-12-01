@@ -2111,3 +2111,7 @@ main {
   border-radius: 8px;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
 }
+.footer-logo {
+    display: none !important;
+    display: none !important;
+}
