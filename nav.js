@@ -35,3 +35,19 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+// Floating "Back" button on all pages
+(function () {
+  const backBtn = document.createElement("button");
+  backBtn.type = "button";
+  backBtn.className = "floating-back-btn";
+  backBtn.innerHTML = "&#8592; Back";
+  backBtn.setAttribute("aria-label", "Go back to previous page");
+  backBtn.addEventListener("click", function () {
+    if (window.history.length > 1 && document.referrer) {
+      window.history.back();
+    } else {
+      window.location.href = "index.html";
+    }
+  });
+  document.body.appendChild(backBtn);
+})();
