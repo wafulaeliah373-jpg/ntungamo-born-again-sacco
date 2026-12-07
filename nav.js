@@ -1,47 +1,9 @@
-document.addEventListener("DOMContentLoaded", () => {
-    // 1. Inject the floating Menu button onto the page
-    const floatBtn = document.createElement("button");
-    floatBtn.type = "button";
-    floatBtn.className = "floating-menu-btn";
-    floatBtn.innerHTML = "&#9776; Menu";
-    floatBtn.onclick = () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        const nav = document.querySelector(".nav-container nav");
-        if (nav) nav.classList.add("mobile-open");
-    };
-    document.body.appendChild(floatBtn);
-
-    // 2. Ensure the mobile drawer has an X close button if missing
-    const navUl = document.querySelector(".nav-container nav ul");
-    if (navUl && !navUl.querySelector(".mobile-close-item")) {
-        const closeLi = document.createElement("li");
-        closeLi.className = "mobile-close-item";
-        closeLi.innerHTML = `<button type="button" class="mobile-close-btn" aria-label="Close Menu">&times;</button>`;
-        closeLi.querySelector("button").onclick = () => {
-            document.querySelector(".nav-container nav").classList.remove("mobile-open");
-        };
-        navUl.prepend(closeLi);
-    }
-
-    // 3. Enable tapping dropdown menus inside the mobile drawer
-    document.querySelectorAll(".nav-container nav > ul > li > a").forEach((link) => {
-        if (link.nextElementSibling && link.nextElementSibling.classList.contains("dropdown")) {
-            link.addEventListener("click", (e) => {
-                if (window.innerWidth <= 900) {
-                    e.preventDefault();
-                    link.parentElement.classList.toggle("sub-open");
-                }
-            });
-        }
-    });
-});
-// Floating "Back" button on all pages
 (function () {
+  // 1. Floating "Back" button
   const backBtn = document.createElement("button");
   backBtn.type = "button";
   backBtn.className = "floating-back-btn";
   backBtn.innerHTML = "&#8592; Back";
-  backBtn.setAttribute("aria-label", "Go back to previous page");
   backBtn.addEventListener("click", function () {
     if (window.history.length > 1 && document.referrer) {
       window.history.back();
@@ -50,4 +12,81 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
   document.body.appendChild(backBtn);
+
+  // 2. Hamburger & Drawer
+  const navContainer = document.querySelector(".nav-container");
+  const nav = document.querySelector(".nav-container nav");
+  if (!navContainer || !nav) return;
+
+  const toggleBtn = document.createElement("button");
+  toggleBtn.type = "button";
+  toggleBtn.className = "ms-hamburger-btn";
+  toggleBtn.innerHTML = '<span class="ms-bar"></span><span class="ms-bar"></span><span class="ms-bar"></span>';
+  navContainer.appendChild(toggleBtn);
+
+  const backdrop = document.createElement("div");
+  backdrop.className = "ms-nav-backdrop";
+  document.body.appendChild(backdrop);
+
+  function closeDrawer() {
+    nav.classList.remove("ms-drawer-open");
+    toggleBtn.classList.remove("is-active");
+    backdrop.classList.remove("is-visible");
+    document.body.style.overflow = "";
+  }
+
+  toggleBtn.addEventListener("click", function () {
+    if (nav.classList.contains("ms-drawer-open")) {
+      closeDrawer();
+    } else {
+      nav.classList.add("ms-drawer-open");
+      toggleBtn.classList.add("is-active");
+      backdrop.classList.add("is-visible");
+      document.body.style.overflow = "hidden";
+    }
+  });
+
+  backdrop.addEventListener("click", closeDrawer);
+
+  // 3. Force bright white text on all mobile submenu links
+  nav.querySelectorAll(".dropdown a").forEach(function (subLink) {
+    subLink.style.setProperty("color", "#ffffff", "important");
+  });
+
+  nav.querySelectorAll("li > a").forEach(function (link) {
+    const dropdown = link.nextElementSibling;
+    if (dropdown && dropdown.classList.contains("dropdown")) {
+      link.addEventListener("click", function (e) {
+        if (window.innerWidth <= 900) {
+          e.preventDefault();
+          const parentLi = link.parentElement;
+          nav.querySelectorAll("li.ms-sub-open").forEach(function (openLi) {
+            if (openLi !== parentLi) openLi.classList.remove("ms-sub-open");
+          });
+          parentLi.classList.toggle("ms-sub-open");
+        }
+      });
+    }
+  });
 })();
+
+
+  // 3. Force bright white text & clean hover highlight on mobile submenu links
+  nav.querySelectorAll(".dropdown a").forEach(function (subLink) {
+    subLink.style.setProperty("color", "#ffffff", "important");
+    subLink.style.setProperty("background", "transparent", "important");
+
+    subLink.addEventListener("mouseenter", function () {
+      if (window.innerWidth <= 900) {
+        subLink.style.setProperty("background", "rgba(253, 230, 138, 0.16)", "important");
+        subLink.style.setProperty("color", "#fde68a", "important");
+      }
+    });
+
+    subLink.addEventListener("mouseleave", function () {
+      if (window.innerWidth <= 900) {
+        subLink.style.setProperty("background", "transparent", "important");
+        subLink.style.setProperty("color", "#ffffff", "important");
+      }
+    });
+  });
