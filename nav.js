@@ -48,12 +48,7 @@
 
   backdrop.addEventListener("click", closeDrawer);
 
-  // 3. Force bright white text on all mobile submenu links
-  nav.querySelectorAll(".dropdown a").forEach(function (subLink) {
-    subLink.style.setProperty("color", "#ffffff", "important");
-  });
-
-  nav.querySelectorAll("li > a").forEach(function (link) {
+   nav.querySelectorAll("li > a").forEach(function (link) {
     const dropdown = link.nextElementSibling;
     if (dropdown && dropdown.classList.contains("dropdown")) {
       link.addEventListener("click", function (e) {
@@ -71,22 +66,104 @@
 })();
 
 
-  // 3. Force bright white text & clean hover highlight on mobile submenu links
-  nav.querySelectorAll(".dropdown a").forEach(function (subLink) {
-    subLink.style.setProperty("color", "#ffffff", "important");
-    subLink.style.setProperty("background", "transparent", "important");
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const formType = params.get("type");
+  const banner = document.querySelector(".page-header");
+  if (!banner) return;
 
-    subLink.addEventListener("mouseenter", function () {
-      if (window.innerWidth <= 900) {
-        subLink.style.setProperty("background", "rgba(253, 230, 138, 0.16)", "important");
-        subLink.style.setProperty("color", "#fde68a", "important");
-      }
-    });
+  // Map each form type to its own photo and heading
+  const formBanners = {
+    membership: {
+      img: "Group LOGO.jpg",
+      title: "Membership Registration",
+      sub: "Join Ntungamo Municipality Born Again Community SACCO"
+    },
+    group: {
+      img: "Group LOGO.jpg",
+      title: "SACCO Group Account Opening",
+      sub: "Empowering fellowships, church groups, and community associations"
+    },
+    family: {
+      img: "family.jpg",
+      title: "Family Protection Subscription",
+      sub: "Securing your household's future with faith-based welfare cover"
+    },
+    fif: {
+      img: "family.jpg",
+      title: "Funeral Insurance Fund (F.I.F.)",
+      sub: "Standing together with families in times of bereavement"
+    },
+    loan: {
+      img: "loan.jpg",
+      title: "Loan Application Portal",
+      sub: "Affordable, transparent credit for business, school fees, and growth"
+    },
+    "fixed-tender": {
+      img: "loan.jpg",
+      title: "Fixed Deposit Tender",
+      sub: "Grow your savings with guaranteed annual returns"
+    },
+    "fixed-withdrawal": {
+      img: "loan.jpg",
+      title: "Fixed Deposit Withdrawal Request",
+      sub: "Fast and transparent processing for matured fixed deposits"
+    },
+    investor: {
+      img: "investor.jpg",
+      title: "Become an Investor",
+      sub: "Partner with us in high-impact real estate, trade, and micro-finance"
+    },
+    virtual: {
+      img: "investor.jpg",
+      title: "Virtual Business Collaborations",
+      sub: "Connect and collaborate with our SACCO enterprises from anywhere"
+    },
+    shareholder: {
+      img: "leadership.jpg",
+      title: "Shareholder Guarantees",
+      sub: "Governance, transparency, and shareholder protection"
+    },
+    dividends: {
+      img: "leadership.jpg",
+      title: "Dividends Request Form",
+      sub: "Claim or reinvest your annual SACCO share dividends"
+    },
+    transfer: {
+      img: "leadership.jpg",
+      title: "Share Transfer Request",
+      sub: "Official share transfer processing for registered members"
+    },
+    commitment: {
+      img: "leadership.jpg",
+      title: "Commitment Agreement Form",
+      sub: "Formalizing long-term shareholder partnership"
+    },
+    agent: {
+      img: "contact.jpg",
+      title: "Become a SACCO Agent",
+      sub: "Represent Ntungamo Municipality Born Again Community SACCO in your ward"
+    }
+  };
 
-    subLink.addEventListener("mouseleave", function () {
-      if (window.innerWidth <= 900) {
-        subLink.style.setProperty("background", "transparent", "important");
-        subLink.style.setProperty("color", "#ffffff", "important");
-      }
-    });
-  });
+  if (formType && formBanners[formType]) {
+    const config = formBanners[formType];
+    banner.style.display = "flex";
+    banner.style.flexDirection = "column";
+    banner.style.alignItems = "center";
+    banner.style.justifyContent = "center";
+    banner.style.minHeight = "280px";
+    banner.style.background = `linear-gradient(rgba(15, 23, 42, 0.58), rgba(15, 23, 42, 0.68)), url("${config.img}") center / cover no-repeat`;
+
+    const h1 = banner.querySelector("h1");
+    const p = banner.querySelector("p");
+    if (h1) h1.textContent = config.title;
+    if (p) p.textContent = config.sub;
+  }
+})();
+
+banner.style.setProperty(
+  "background-image",
+  `linear-gradient(rgba(15, 23, 42, 0.58), rgba(15, 23, 42, 0.68)), url("${config.img}")`,
+  "important"
+);

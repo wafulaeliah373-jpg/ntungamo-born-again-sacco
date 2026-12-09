@@ -10,6 +10,46 @@
 </head>
 
 <body>
+  <!-- Full-Screen Auto-Playing Intro Gate -->
+  <div id="intro-gate"
+    style="position:fixed; inset:0; z-index:999999; background:#050814; display:flex; align-items:center; justify-content:center; transition:opacity 0.8s ease;">
+    <iframe id="intro-frame" src="sacco-intro.html" title="Welcome Intro" allow="autoplay"
+      style="width:100%; height:100%; border:none;"></iframe>
+    <button type="button" id="skip-intro-btn"
+      style="position:fixed; top:24px; right:24px; z-index:1000000; background:rgba(15,23,42,0.85); color:#fde68a; border:1.5px solid #f59e0b; border-radius:999px; padding:10px 20px; font-weight:700; cursor:pointer; font-size:0.9rem;">
+      Skip Intro &#8594;
+    </button>
+  </div>
+  <script>
+    (function () {
+      const gate = document.getElementById("intro-gate");
+      const skipBtn = document.getElementById("skip-intro-btn");
+      if (!gate) return;
+
+      // Play only once per browser session so clicking "Home" later doesn't trap visitors
+      if (sessionStorage.getItem("saccoIntroPlayed")) {
+        gate.remove();
+        return;
+      }
+
+      document.body.style.overflow = "hidden";
+
+      function finishIntro() {
+        sessionStorage.setItem("saccoIntroPlayed", "true");
+        gate.style.opacity = "0";
+        document.body.style.overflow = "";
+        setTimeout(function () {
+          gate.remove();
+        }, 800);
+      }
+
+      skipBtn.addEventListener("click", finishIntro);
+
+      // Automatically transition to the home page after 30 seconds
+      setTimeout(finishIntro, 7000);
+    })();
+  </script>
+
   <div class="brand-bar"></div>
   <header>
     <div class="nav-container">
@@ -22,7 +62,7 @@
       <nav>
         <ul>
           <li class="mobile-close-item">
-           
+
           </li>
 
           <li><a href="index.html" class="active">Home</a></li>
@@ -70,7 +110,7 @@
         </ul>
       </nav>
       <!-- Mobile Navigation Button -->
-      
+
     </div>
   </header>
 
@@ -162,11 +202,11 @@
             <li><span class="dot dot-sky"></span><strong>Sky-Blue Color:</strong> Symbolizes the Godly character spirit
               within partners.</li>
           </ul>
-                </ul>
-        <img src="flag.jpg" alt="Flag of Ntungamo Municipality Born Again Community sacco" class="sacco-flag-img" />
-      </div>
-
+          </ul>
+          <img src="flag.jpg" alt="Flag of Ntungamo Municipality Born Again Community sacco" class="sacco-flag-img" />
         </div>
+
+      </div>
       </div>
     </section>
 

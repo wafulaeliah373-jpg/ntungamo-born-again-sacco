@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ntungamo Municipality Born Again Community SACCO</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background-color: #060a14;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    #soundToggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(13, 21, 38, 0.85);
+      color: #e2e8f0;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 10;
+    }
+
+    #soundToggle:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: #38bdf8;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="stage" width="1920" height="1080"></canvas>
+  <button id="soundToggle" title="Toggle Welcome Sound">🔇 Tap for Sound</button>
+
+  <script>
+    const canvas = document.getElementById("stage");
+    const ctx = canvas.getContext("2d");
+    const soundBtn = document.getElementById("soundToggle");
+    const W = 1920, H = 1080;
+
+    let audioCtx = null, masterGain = null;
+    let isMuted = false, hasPlayedIntro = false, isPlayingNow = false;
+
+    function initAudioEngine() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const compressor = audioCtx.createDynamicsCompressor();
+        compressor.threshold.setValueAtTime(-18, audioCtx.currentTime);
+        compressor.knee.setValueAtTime(12, audioCtx.currentTime);
+        compressor.ratio.setValueAtTime(6, audioCtx.currentTime);
+        compressor.attack.setValueAtTime(0.005, audioCtx.currentTime);
+        compressor.release.setValueAtTime(0.2, audioCtx.currentTime);
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(1.6, audioCtx.currentTime);
+
+        compressor.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        audioCtx._compressor = compressor;
+      }
+    }
+
+    function playTone(freq, delay, duration, volume = 0.35, type = "triangle") {
+      if (!audioCtx || isMuted) return;
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator(), subOsc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter(), env = audioCtx.createGain(), subGain = audioCtx.createGain();
+
+      osc.type = type; osc.frequency.setValueAtTime(freq, now);
+      subOsc.type = "triangle"; subOsc.frequency.setValueAtTime(freq * 2, now);
+      subGain.gain.setValueAtTime(0.35, now);
+      filter.type = "lowpass"; filter.frequency.setValueAtTime(3200, now);
+
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(volume, now + 0.04);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(filter); subOsc.connect(subGain); subGain.connect(filter);
+      filter.connect(env); env.connect(audioCtx._compressor);
+      osc.start(now); subOsc.start(now);
+      osc.stop(now + duration + 0.1); subOsc.stop(now + duration + 0.1);
+    }
+
+    function triggerWelcomeSoundscape() {
+      initAudioEngine();
+      if (isMuted) return;
+      [174.61, 261.63, 329.63, 392.00].forEach(f => playTone(f, 0.05, 4.2, 0.22, "triangle"));
+      [
+        { freq: 523.25, delay: 0.25 }, { freq: 659.25, delay: 0.55 },
+        { freq: 783.99, delay: 0.85 }, { freq: 987.77, delay: 1.20 },
+        { freq: 1046.50, delay: 1.65 }
+      ].forEach(n => playTone(n.freq, n.delay, 2.6, 0.42, "triangle"));
+    }
+
+    function playIntroOnce() {
+      if (hasPlayedIntro || isMuted || isPlayingNow) return;
+      hasPlayedIntro = true; isPlayingNow = true;
+      initAudioEngine();
+      audioCtx.resume().then(() => {
+        soundBtn.innerHTML = "🔊 Sound On (Replay)";
+        startTime = performance.now();
+        triggerWelcomeSoundscape();
+        setTimeout(() => { isPlayingNow = false; }, 4500);
+      });
+      ["pointerdown", "touchstart", "keydown"].forEach(evt =>
+        window.removeEventListener(evt, playIntroOnce)
+      );
+    }
+
+    window.addEventListener("load", () => {
+      initAudioEngine();
+      if (audioCtx.state === "running") playIntroOnce();
+    });
+
+    ["pointerdown", "touchstart", "keydown"].forEach(evt =>
+      window.addEventListener(evt, playIntroOnce, { passive: true })
+    );
+    soundBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (isPlayingNow) return;
+      initAudioEngine();
+      if (!hasPlayedIntro) { isMuted = false; playIntroOnce(); return; }
+
+      isMuted = !isMuted;
+      if (!isMuted) {
+        isPlayingNow = true;
+        audioCtx.resume().then(() => {
+          soundBtn.innerHTML = "🔊 Sound On (Replay)";
+          startTime = performance.now();
+          triggerWelcomeSoundscape();
+          setTimeout(() => { isPlayingNow = false; }, 4500);
+        });
+      } else {
+        soundBtn.innerHTML = "🔇 Sound Muted";
+      }
+    });
+
+    const palette = [
+      { core: "#ff2a5f", mid: "#ff0040", glow: "rgba(255, 0, 64, 0.85)" },
+      { core: "#ffd60a", mid: "#ffaa00", glow: "rgba(255, 170, 0, 0.85)" },
+      { core: "#00f5d4", mid: "#00bbf9", glow: "rgba(0, 187, 249, 0.85)" },
+      { core: "#38b000", mid: "#00e676", glow: "rgba(0, 230, 118, 0.85)" },
+      { core: "#c77dff", mid: "#9d4edd", glow: "rgba(157, 78, 221, 0.85)" },
+      { core: "#ff70a6", mid: "#ff0a78", glow: "rgba(255, 10, 120, 0.85)" }
+    ];
+
+    const nodes = Array.from({ length: 85 }, (_, idx) => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55,
+      r: Math.random() * 1.6 + 1.8,
+      twinkleOffset: Math.random() * Math.PI * 2,
+      style: palette[idx % 6]
+    }));
+
+    const l1 = ["NTUNGAMO", "MUNICIPALITY"];
+    const l2 = ["BORN", "AGAIN", "COMMUNITY", "SACCO"];
+    const tagline = ["TOGETHER", "•", "WE", "•", "ACHIEVE"];
+    const footerText = "Thank you for saving, growing, and building a brighter financial future with us.";
+    let startTime = performance.now();
+
+    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+    function drawWordRow(words, y, fontSize, startSec, stepSec, coreColor, midGlow, outerGlow, nowSec) {
+      ctx.font = `800 ${fontSize}px "Segoe UI", Arial, sans-serif`;
+      ctx.textBaseline = "middle";
+      const space = fontSize * 0.38;
+      const widths = words.map(w => ctx.measureText(w).width);
+      const totalW = widths.reduce((a, b) => a + b, 0) + space * (words.length - 1);
+      let cursorX = (W - totalW) / 2;
+      const pulse = 1 + 0.08 * Math.sin(nowSec * 3.0);
+
+      words.forEach((word, i) => {
+        const elapsed = nowSec - (startSec + i * stepSec);
+        if (elapsed > 0) {
+          const ease = easeOutCubic(Math.min(1, elapsed / 0.9));
+          const offsetY = (1 - ease) * 28;
+          ctx.save();
+          ctx.globalAlpha = ease;
+          ctx.textAlign = "left";
+          ctx.shadowColor = outerGlow; ctx.shadowBlur = 26 * pulse; ctx.fillStyle = midGlow;
+          ctx.fillText(word, cursorX, y + offsetY);
+          ctx.shadowColor = midGlow; ctx.shadowBlur = 6; ctx.fillStyle = coreColor;
+          ctx.fillText(word, cursorX, y + offsetY);
+          ctx.restore();
+        }
+        cursorX += widths[i] + space;
+      });
+    }
+
+    function drawFrame(nowSec) {
+      const grad = ctx.createRadialGradient(W / 2, H / 2, 80, W / 2, H / 2, W * 0.7);
+      grad.addColorStop(0, "#0d1526"); grad.addColorStop(1, "#04070e");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > W) n.vx *= -1;
+        if (n.y < 0 || n.y > H) n.vy *= -1;
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const n2 = nodes[j];
+          const dist = Math.hypot(n.x - n2.x, n.y - n2.y);
+          if (dist < 185) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(148, 163, 184, ${(1 - dist / 185) * 0.22})`;
+            ctx.lineWidth = 1;
+            ctx.moveTo(n.x, n.y); ctx.lineTo(n2.x, n2.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        const twinkle = 0.65 + 0.35 * Math.sin(nowSec * 2.8 + n.twinkleOffset);
+        const insideBox = n.x > 220 && n.x < 1700 && n.y > 260 && n.y < 760;
+        ctx.globalAlpha = insideBox ? 0.32 * twinkle : 0.85 * twinkle;
+
+        const haloRadius = n.r * 3.4;
+        const starGrad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, haloRadius);
+        starGrad.addColorStop(0, n.style.core);
+        starGrad.addColorStop(0.35, n.style.mid);
+        starGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+        ctx.fillStyle = starGrad;
+        ctx.beginPath(); ctx.arc(n.x, n.y, haloRadius, 0, Math.PI * 2); ctx.fill();
+
+        ctx.shadowColor = n.style.mid; ctx.shadowBlur = 10; ctx.fillStyle = n.style.core;
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r * 0.85, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+
+      const boxW = 1480, boxH = 480, boxX = (W - boxW) / 2, boxY = 270;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, nowSec / 0.8);
+      const borderGrad = ctx.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
+      borderGrad.addColorStop(0, "#ef4444"); borderGrad.addColorStop(0.5, "#facc15"); borderGrad.addColorStop(1, "#38bdf8");
+      ctx.strokeStyle = borderGrad; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.roundRect(boxX, boxY, boxW, boxH, 28); ctx.stroke();
+      ctx.restore();
+
+      drawWordRow(l1, 410, 86, 0.3, 0.25, "#ffffff", "#fef08a", "#facc15", nowSec);
+      drawWordRow(l2, 530, 62, 0.9, 0.2, "#ffffff", "#bae6fd", "#38bdf8", nowSec);
+      drawWordRow(tagline, 655, 30, 1.8, 0.15, "#ffffff", "#fca5a5", "#ef4444", nowSec);
+
+      const footerElapsed = nowSec - 2.6;
+      if (footerElapsed > 0) {
+        ctx.save();
+        ctx.globalAlpha = easeOutCubic(Math.min(1, footerElapsed / 1.0));
+        ctx.font = '600 30px "Segoe UI", Arial, sans-serif';
+        ctx.fillStyle = "#e2e8f0"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(footerText, W / 2, 850);
+        ctx.restore();
+      }
+    }
+
+    function render(now) {
+      drawFrame((now - startTime) / 1000);
+      requestAnimationFrame(render);
+    }
+    requestAnimationFrame(render);
+  </script>
+</body>
+
+</html>

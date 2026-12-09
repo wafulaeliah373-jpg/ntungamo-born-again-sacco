@@ -38,7 +38,6 @@
 
             <div class="dropdown">
               <a href="forms.html?type=membership">Membership Registration Form</a>
-              <a href="forms.html?type=family">Family Protection Subscription</a>
               <a href="forms.html?type=loan">Loan Application Form</a>
               <a href="forms.html?type=family">Family Protection Subscription</a>
               <a href="forms.html?type=fif">Funeral Insurance Fund (F.I.F.)</a>
@@ -1341,38 +1340,60 @@
     <div class="copyright">&copy; 2026 Ntungamo Municipality Born Again Community sacco
       (BADG) — Ntungamo Municipality.</div>
   </footer>
-  <script>
+      <script>
     window.addEventListener('DOMContentLoaded', () => {
       const type = (new URLSearchParams(window.location.search).get('type') || 'membership').toLowerCase();
       const map = {
-        membership: 'membership',
-        group: 'group',
-        'fixed-tender': 'fixed-tender',
-        'fixed-withdrawal': 'fixed-withdrawal',
-        family: 'family',
-        fif: 'fif-form',
-        loan: 'loan',
-        agent: 'partner',
-        partner: 'partner',
-        investor: 'partner',
-        virtual: 'partner',
-        shareholder: 'guarantees',
-        dividends: 'dividends',
-        transfer: 'shareholder',
-        commitment: 'commitment'
-
+        membership: 'membership', group: 'group', 'fixed-tender': 'fixed-tender',
+        'fixed-withdrawal': 'fixed-withdrawal', family: 'family', fif: 'fif-form',
+        loan: 'loan', agent: 'partner', partner: 'partner', investor: 'partner',
+        virtual: 'partner', shareholder: 'guarantees', dividends: 'dividends',
+        transfer: 'shareholder', commitment: 'commitment'
       };
-
       const targetId = map[type] || 'membership';
       document.querySelectorAll('.form-box, .form-card').forEach(box => {
-        if (box.id === targetId) {
-          box.classList.add('active-form');
-          box.style.display = 'block';
-        } else {
-          box.classList.remove('active-form');
-          box.style.display = 'none';
-        }
+        box.style.display = (box.id === targetId) ? 'block' : 'none';
       });
+      const banners = {
+        membership: { img: 'membership-banner.jpg', title: 'Membership Registration', sub: 'Join Ntungamo Municipality Born Again Community SACCO' },
+        group: { img: 'SACCO VISION.jpg', title: 'SACCO Group Account Opening', sub: 'Empowering fellowships, church groups, and community associations' },
+        family: { img: 'insurance.jpg', title: 'Family Protection Subscription', sub: "Securing your household's future with faith-based welfare cover" },
+        fif: { img: 'fif-banner.jpg', title: 'Funeral Insurance Fund (F.I.F.)', sub: 'Standing together with families in times of bereavement' },
+        loan: { img: 'savings.jpg', title: 'Loan Application Portal', sub: 'Affordable, transparent credit for business, school fees, and growth' },
+        'fixed-tender': { img: 'save.jpg', title: 'Fixed Deposit Tender', sub: 'Grow your savings with guaranteed annual returns' },
+        'fixed-withdrawal': { img: 'saved.jpg', title: 'Fixed Deposit Withdrawal Request', sub: 'Fast and transparent processing for matured fixed deposits' },
+        investor: { img: 'invest.jpg', title: 'Become an Investor', sub: 'Partner with us in high-impact real estate, trade, and micro-finance' },
+        partner: { img: 'partner.jpg', title: 'Become a Partner', sub: 'Collaborating for community transformation in Ntungamo' },
+        virtual: { img: 'trading.jpg', title: 'Virtual Business Collaborations', sub: 'Connect and collaborate with our SACCO enterprises from anywhere' },
+        shareholder: { img: 'share h.jpg', title: 'Shareholder Guarantees', sub: 'Governance, transparency, and shareholder protection' },
+        dividends: { img: 'invest.jpg', title: 'Dividends Request Form', sub: 'Claim or reinvest your annual SACCO share dividends' },
+        transfer: { img: 'share h.jpg', title: 'Share Transfer Request', sub: 'Official share transfer processing for registered members' },
+        commitment: { img: 'share h.jpg', title: 'Commitment Agreement Form', sub: 'Formalizing long-term shareholder partnership' },
+        agent: { img: 'housing.jpg', title: 'Become a SACCO Agent', sub: 'Represent Ntungamo Municipality Born Again Community SACCO in your ward' }
+      };
+      const banner = document.querySelector('.page-header');
+      const cfg = banners[type];
+      if (!banner || !cfg) return;
+      const h1 = banner.querySelector('h1');
+      const p = banner.querySelector('p');
+      if (h1) h1.textContent = cfg.title;
+      if (p) p.textContent = cfg.sub;
+      banner.style.setProperty('background-image', `linear-gradient(rgba(15,23,42,0.18), rgba(15,23,42,0.28)), url("${cfg.img}")`, 'important');
+      banner.style.setProperty('background-position', 'center 20%', 'important');
+      banner.style.setProperty('background-size', 'cover', 'important');
+      if (type === 'fif') {
+        banner.style.setProperty('background-size', 'cover', 'important');
+        banner.style.setProperty('background-position', 'center 12%', 'important');
+        banner.style.setProperty('min-height', '360px', 'important');
+        if (h1) {
+          h1.style.setProperty('display', 'block', 'important');
+          h1.style.setProperty('text-shadow', '0 2px 12px rgba(0, 0, 0, 0.95)', 'important');
+        }
+        if (p) {
+          p.style.setProperty('display', 'block', 'important');
+          p.style.setProperty('text-shadow', '0 2px 10px rgba(0, 0, 0, 0.95)', 'important');
+        }
+      }
     });
   </script>
   <script src="nav.js"></script>

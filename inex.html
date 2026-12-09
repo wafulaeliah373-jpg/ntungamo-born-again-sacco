@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ntu-Grow SACCO | Save, Borrow & Prosper Together</title>
+    <style>
+        :root {
+            --primary: #0f5132;
+            --primary-light: #198754;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-light);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 0.7rem;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: inline-block;
+            font-size: 0.95rem;
+        }
+
+        .btn:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--dark);
+        }
+
+        .btn-accent:hover {
+            background: #d97706;
+            color: var(--white);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #093520 100%);
+            color: var(--white);
+            padding: 5rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+            color: #e2e8f0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* STATS BAR */
+        .stats {
+            background: var(--white);
+            max-width: 1000px;
+            margin: -2.5rem auto 3rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            padding: 1.5rem;
+            text-align: center;
+            gap: 1rem;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .stat-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* SECTIONS GENERAL */
+        section {
+            padding: 4rem 1.5rem;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.1rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--gray);
+        }
+
+        /* SERVICES GRID */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--primary);
+        }
+
+        .card h3 {
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+        }
+
+        .card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* LOAN CALCULATOR */
+        .calculator-box {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .calc-result {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .calc-result h4 {
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .calc-result .amount {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .calc-details {
+            font-size: 0.9rem;
+            color: var(--dark);
+            border-top: 1px solid #bbf7d0;
+            padding-top: 1rem;
+        }
+
+        /* JOIN FORM */
+        .join-container {
+            background: var(--primary);
+            color: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .join-container h2 {
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .join-container p {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #cbd5e1;
+        }
+
+        .join-container input {
+            border: none;
+        }
+
+        #form-feedback {
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.75);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-box {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 420px;
+            width: 100%;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.2rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        /* MEMBER DASHBOARD */
+        #member-dashboard {
+            display: none;
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--primary);
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .dash-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dash-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .dash-card small {
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        .dash-card h3 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-top: 0.4rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        th,
+        td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: var(--dark);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPublicSite()">NTU-GROW <span>SACCO</span></a>
+            <nav id="public-nav">
+                <ul>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#calculator">Loan Calculator</a></li>
+                    <li><a href="#join">Join</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn btn-outline" id="loginNavBtn" onclick="openModal()">Member Login</button>
+                <a href="#join" class="btn" id="joinNavBtn">Join Today</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PUBLIC WEBSITE -->
+    <div id="public-site">
+        <div class="hero">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Building Financial Freedom Together</h1>
+                    <p>Save consistently via Mobile Money, access affordable quick loans, and earn annual dividends with
+                        a trusted community-owned SACCO.</p>
+                    <div class="hero-buttons">
+                        <a href="#join" class="btn btn-accent">Become a Member</a>
+                        <a href="#calculator" class="btn">Calculate a Loan</a>
+                    </div>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <h3>2,400+</h3>
+                    <p>Active Members</p>
+                </div>
+                <div class="stat-item">
+                    <h3>UGX 1.8B</h3>
+                    <p>Total Member Savings</p>
+                </div>
+                <div class="stat-item">
+                    <h3>1.5% / mo</h3>
+                    <p>Low Loan Interest</p>
+                </div>
+                <div class="stat-item">
+                    <h3>12%</h3>
+                    <p>Annual Dividend</p>
+                </div>
+            </div>
+            <section id="services">
+                <div class="section-title">
+                    <h2>Our Products & Services</h2>
+                    <p>Tailored financial solutions for farmers, traders, salary earners, and small businesses.</p>
+                </div>
+                <div class="grid-3">
+                    <div class="card">
+                        <h3>Compulsory & Voluntary Savings</h3>
+                        <p>Save daily, weekly, or monthly via MTN MoMo, Airtel Money, or at our branch counter and watch
+                            your shares grow.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Business & Agri-Loans</h3>
+                        <p>Borrow up to 3x your savings at low reducing-balance interest rates to expand your shop,
+                            farm, or enterprise.</p>
+                    </div>
+                    <div class="card">
+                        <h3>School Fees & Emergency Loans</h3>
+                        <p>Fast 24-hour approval for urgent medical bills or termly school fees with flexible repayment
+                            schedules.</p>
+                    </div>
+                </div>
+            </section>
+            <section id="calculator">
+                <div class="section-title">
+                    <h2>Interactive Loan Calculator</h2>
+                    <p>Estimate your monthly installments before you apply.</p>
+                </div>
+                <div class="calculator-box">
+                    <div>
+                        <div class="form-group">
+                            <label for="loanAmount">Loan Amount (UGX)</label>
+                            <input type="number" id="loanAmount" value="1000000" min="50000" step="50000"
+                                oninput="calculateLoan()">
+                        </div>
+                        <div class="form-group">
+                            <label for="loanMonths">Repayment Period (Months)</label>
+                            <select id="loanMonths" onchange="calculateLoan()">
+                                <option value="3">3 Months</option>
+                                <option value="6" selected>6 Months</option>
+                                <option value="12">12 Months</option>
+                                <option value="24">24 Months</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="interestRate">Monthly Interest Rate (%)</label>
+                            <input type="number" id="interestRate" value="1.5" step="0.1" oninput="calculateLoan()">
+                        </div>
+                    </div>
+                    <div class="calc-result">
+                        <h4>Estimated Monthly Payment</h4>
+                        <div class="amount" id="monthlyPayment">UGX 181,667</div>
+                        <div class="calc-details">
+                            <p>Total Interest: <strong id="totalInterest">UGX 90,000</strong></p>
+                            <p>Total Repayment: <strong id="totalRepayment">UGX 1,090,000</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="join">
+                <div class="join-container">
+                    <h2>Register Your Interest</h2>
+                    <p>Leave your details and our membership officer will call you within 24 hours.</p>
+                    <form onsubmit="submitForm(event)">
+                        <div class="form-group">
+                            <label>Full Name (as on National ID)</label>
+                            <input type="text" id="memberName" required placeholder="e.g. Mugisha Brian">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number (WhatsApp / Mobile Money)</label>
+                            <input type="tel" id="memberPhone" required placeholder="e.g. 0772 000 000">
+                        </div>
+                        <div class="form-group">
+                            <label>District / Sub-county</label>
+                            <input type="text" id="memberLocation" required placeholder="e.g. Ntungamo Municipality">
+                        </div>
+                        <button type="submit" class="btn btn-accent" style="width: 100%; font-size: 1.1rem;">Submit
+                            Application</button>
+                        <div id="form-feedback"></div>
+                    </form>
+                </div>
+            </section>
+        </div>
+        <section id="member-dashboard">
+            <div class="dash-header">
+                <div>
+                    <h2>Welcome back, Mugisha Patrick</h2>
+                    <p>Member ID: <strong>NTG-0482</strong> | Status: Active</p>
+                </div>
+                <button class="btn btn-accent" onclick="logoutMember()">Log Out</button>
+            </div>
+            <div class="dash-cards">
+                <div class="dash-card"><small>TOTAL SAVINGS</small>
+                    <h3 id="dashSavings">UGX 1,450,000</h3>
+                </div>
+                <div class="dash-card"><small>SHARE CAPITAL (25 Shares)</small>
+                    <h3>UGX 500,000</h3>
+                </div>
+                <div class="dash-card"><small>MAX LOAN ELIGIBILITY (3x)</small>
+                    <h3 id="dashEligibility">UGX 4,350,000</h3>
+                </div>
+                <div class="dash-card"><small>ACTIVE LOAN BALANCE</small>
+                    <h3>UGX 320,000</h3>
+                </div>
+            </div>
+            <div style="margin-bottom: 2rem;">
+                <button class="btn" onclick="simulateDeposit()">+ Quick Mobile Money Deposit (UGX 50,000)</button>
+            </div>
+            <h3 style="margin-bottom: 1rem;">Recent Transactions</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Channel</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="txTable">
+                    <tr>
+                        <td>05 Dec 2026</td>
+                        <td>Monthly Savings Deposit</td>
+                        <td>MTN MoMo</td>
+                        <td>+ UGX 100,000</td>
+                    </tr>
+                    <tr>
+                        <td>20 Nov 2026</td>
+                        <td>Loan Installment Repayment</td>
+                        <td>Airtel Money</td>
+                        <td>- UGX 180,000</td>
+                    </tr>
+                    <tr>
+                        <td>02 Nov 2026</td>
+                        <td>Share Purchase (5 Shares)</td>
+                        <td>Branch Cash</td>
+                        <td>+ UGX 100,000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <div class="modal" id="loginModal">
+            <div class="modal-box">
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+                <h2 style="color: var(--primary); margin-bottom: 0.5rem;">Member Portal Login</h2>
+                <p style="color: var(--gray); font-size: 0.9rem; margin-bottom: 1.5rem;">Demo mode: Click "Sign In"
+                    directly to preview your dashboard.</p>
+                <form onsubmit="loginMember(event)">
+                    <div class="form-group">
+                        <label>Member ID or Phone Number</label>
+                        <input type="text" value="NTG-0482" required>
+                    </div>
+                    <div class="form-group">
+                        <label>PIN / Password</label>
+                        <input type="password" value="1234" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Sign In to Dashboard</button>
+                </form>
+            </div>
+        </div>
+        <footer>
+            <h3>NTU-GROW SACCO LTD</h3>
+            <p>Main Street, Ntungamo Town | Tel: +256 700 000 000 | Email: info@ntugrowsacco.ug</p>
+            <p>Regulated under the Tier 4 Microfinance Institutions and Money Lenders Act.</p>
+        </footer>
+        <script>
+            let currentSavings = 1450000;
+            function calculateLoan() {
+                const principal = parseFloat(document.getElementById('loanAmount').value) || 0;
+                const months = parseInt(document.getElementById('loanMonths').value) || 1;
+                const rate = parseFloat(document.getElementById('interestRate').value) || 0;
+                const totalInterest = principal * (rate / 100) * months;
+                const totalRepayment = principal + totalInterest;
+                const monthlyPayment = totalRepayment / months;
+                document.getElementById('monthlyPayment').innerText = 'UGX ' + Math.round(monthlyPayment).toLocaleString();
+                document.getElementById('totalInterest').innerText = 'UGX ' + Math.round(totalInterest).toLocaleString();
+                document.getElementById('totalRepayment').innerText = 'UGX ' + Math.round(totalRepayment).toLocaleString();
+            }
+            function submitForm(e) {
+                e.preventDefault();
+                const name = document.getElementById('memberName').value;
+                document.getElementById('form-feedback').innerText = 'Thank you, ' + name + '! Your membership inquiry has been received. We will contact you shortly.';
+                e.target.reset();
+            }
+            function openModal() { document.getElementById('loginModal').style.display = 'flex'; }
+            function closeModal() { document.getElementById('loginModal').style.display = 'none'; }
+            function showPublicSite() { logoutMember(); }
+            function loginMember(e) {
+                e.preventDefault();
+                closeModal();
+                document.getElementById('public-site').style.display = 'none';
+                document.getElementById('public-nav').style.display = 'none';
+                document.getElementById('loginNavBtn').style.display = 'none';
+                document.getElementById('joinNavBtn').style.display = 'none';
+                document.getElementById('member-dashboard').style.display = 'block';
+                window.scrollTo(0, 0);
+            }
+            function logoutMember() {
+                document.getElementById('member-dashboard').style.display = 'none';
+                document.getElementById('public-site').style.display = 'block';
+                document.getElementById('public-nav').style.display = 'block';
+                document.getElementById('loginNavBtn').style.display = 'inline-block';
+                document.getElementById('joinNavBtn').style.display = 'inline-block';
+            }
+            function simulateDeposit() {
+                currentSavings += 50000;
+                document.getElementById('dashSavings').innerText = 'UGX ' + currentSavings.toLocaleString();
+                document.getElementById('dashEligibility').innerText = 'UGX ' + (currentSavings * 3).toLocaleString();
+                const table = document.getElementById('txTable');
+                const row = table.insertRow(0);
+                row.innerHTML = '<td>09 Dec 2026</td><td>Instant Savings Deposit</td><td>MTN MoMo</td><td>+ UGX 50,000</td>';
+            }
+            calculateLoan();
+        </script>
+</body>
+
+</html>
