@@ -161,9 +161,3 @@
     if (p) p.textContent = config.sub;
   }
 })();
-
-banner.style.setProperty(
-  "background-image",
-  `linear-gradient(rgba(15, 23, 42, 0.58), rgba(15, 23, 42, 0.68)), url("${config.img}")`,
-  "important"
-);
