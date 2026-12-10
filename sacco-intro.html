@@ -67,7 +67,7 @@
     const canvas = document.getElementById("stage");
     const ctx = canvas.getContext("2d");
     const soundBtn = document.getElementById("soundToggle");
-    const W = 1280, H = 720;
+    const W = 1920, H = 1080;
 
     let audioCtx = null, masterGain = null;
     let isMuted = false, hasPlayedIntro = false, isPlayingNow = false;
@@ -289,7 +289,7 @@
     }
 
     function render(now) {
-      drawFrame((now - startTime) / 1000);
+      ctx.save(); ctx.scale(2/3, 2/3); drawFrame((now - startTime) / 1000); ctx.restore();
       requestAnimationFrame(render);
     }
     requestAnimationFrame(render);
@@ -297,3 +297,5 @@
 </body>
 
 </html>
+
+
