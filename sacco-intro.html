@@ -60,14 +60,14 @@
 </head>
 
 <body>
-  <canvas id="stage" width="1920" height="1080"></canvas>
+  <canvas id="stage" width="1280" height="720"></canvas>
   <button id="soundToggle" title="Toggle Welcome Sound">🔇 Tap for Sound</button>
 
   <script>
     const canvas = document.getElementById("stage");
     const ctx = canvas.getContext("2d");
     const soundBtn = document.getElementById("soundToggle");
-    const W = 1920, H = 1080;
+    const W = 1280, H = 720;
 
     let audioCtx = null, masterGain = null;
     let isMuted = false, hasPlayedIntro = false, isPlayingNow = false;
@@ -231,7 +231,7 @@
 
         for (let j = i + 1; j < nodes.length; j++) {
           const n2 = nodes[j];
-          const dist = Math.hypot(n.x - n2.x, n.y - n2.y);
+          const dist = Math.sqrt((n.x - n2.x)**2 + (n.y - n2.y)**2);
           if (dist < 185) {
             ctx.beginPath();
             ctx.strokeStyle = `rgba(148, 163, 184, ${(1 - dist / 185) * 0.22})`;
@@ -243,7 +243,7 @@
       }
 
       ctx.save();
-      ctx.globalCompositeOperation = "lighter";
+      // optimized
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         const twinkle = 0.65 + 0.35 * Math.sin(nowSec * 2.8 + n.twinkleOffset);
